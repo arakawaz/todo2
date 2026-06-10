@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TODOアプリ</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>📝 TODOリスト</h1>
+
+    <!-- 入力フォーム -->
+    <form id="todo-form" class="todo-form">
+      <input
+        type="text"
+        id="task-input"
+        placeholder="やることを入力…"
+        maxlength="200"
+        autocomplete="off"
+        required
+      >
+      <div class="form-row">
+        <label class="field">
+          <span>締切日</span>
+          <input type="date" id="due-input">
+        </label>
+        <label class="field">
+          <span>優先度</span>
+          <select id="priority-input">
+            <option value="high">高</option>
+            <option value="mid" selected>中</option>
+            <option value="low">低</option>
+          </select>
+        </label>
+        <button type="submit" class="add-btn">追加</button>
+      </div>
+    </form>
+
+    <!-- フィルタ -->
+    <div class="filters" id="filters">
+      <button type="button" class="filter-btn active" data-filter="all">すべて</button>
+      <button type="button" class="filter-btn" data-filter="active">未完了</button>
+      <button type="button" class="filter-btn" data-filter="done">完了</button>
+    </div>
+
+    <!-- タスク一覧 -->
+    <ul id="todo-list" class="todo-list"></ul>
+
+    <!-- 空のときの表示 -->
+    <p id="empty-msg" class="empty-msg" hidden>タスクはありません 🎉</p>
+
+    <!-- フッター情報 -->
+    <div class="footer" id="footer" hidden>
+      <span id="count"></span>
+      <button type="button" id="clear-done" class="clear-done-btn">完了したタスクを削除</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
